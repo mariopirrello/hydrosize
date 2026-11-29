@@ -11,6 +11,7 @@ The results will be validated against a Simcenter Amesim model and laboratory me
   All calculations run in SI units; conversions are used only for input and output.
 - **Double-acting cylinder** (`src/hydrosize/cylinder.py`): given bore and rod diameters, it computes piston and annulus areas, extension and retraction forces, and rod velocities for a given flow rate.
 - **Input check**: a rod diameter equal to or larger than the bore raises an error.
+- **Positive-displacement pump** (`src/hydrosize/pump.py`): given displacement, angular velocity, difference of pressure and the volumetric and hydro-mechanic efficiency calculate theoretical and actual flow/torque and hydraulics/shaft power.
 
 ## Reference case
 

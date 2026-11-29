@@ -45,6 +45,8 @@ def test_force_ratio_js180():
 def test_equal_pressures_js180():
     assert extension_force(p,p, D,d)==pytest.approx(p * math.pi * d**2 / 4, rel=1e-3)
 
-def test_rod_too_large():
+
+@pytest.mark.parametrize("D, d", [(0.08, 0.115), (0.1, 0.1)])
+def test_rod_too_large(D,d):
     with pytest.raises(ValueError):
-        annulus_area(0.08, 0.115)   # rod larger than bore
+        annulus_area(D,d)   # rod larger than bore
