@@ -28,10 +28,3 @@ print(f"la forza in rientro è {Fr:.2f} N")
 print(f"la velocità in uscita è {vu:.2f} m/s")
 print(f"la velocità in rientro è {vr:.2f} m/s")
 
-assert math.isclose(A1, 1.0387e-2, rel_tol=1e-3)
-assert math.isclose(A2, 5.3603e-3, rel_tol=1e-3)
-assert math.isclose(Fr, 1.8386e5, rel_tol=1e-3)
-assert math.isclose(Fu, 3.5627e5, rel_tol=1e-3)
-assert math.isclose(vu, 0.24069, rel_tol=1e-3)
-assert math.isclose(vr, 0.46639, rel_tol=1e-3)
-

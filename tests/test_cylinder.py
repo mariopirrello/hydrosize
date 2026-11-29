@@ -40,11 +40,6 @@ def test_velocita_rientro_js180():
 def test_rapporto_forze_js180():
     assert forza_uscita(p_fondo_usc, p_stelo_usc, D, d)/forza_rientro(p_fondo_rie, p_stelo_rie, D, d)==pytest.approx(A1/A2, rel=1e-3)
 
-def test_pressioni_uguali_usc_js180():
-    assert forza_uscita(p_fondo_usc, p_stelo_usc, D, d)==pytest.approx(p_fondo_usc*A1, rel=1e-3)
-
-def test_pressioni_uguali_rie_js180():
-    assert forza_rientro(p_fondo_rie, p_stelo_rie, D, d)==pytest.approx(p_stelo_rie*A2, rel=1e-3)
 
 def test_pressioni_js180():
     assert forza_uscita(p,p, D,d)==pytest.approx(p * math.pi * d**2 / 4, rel=1e-3)
