@@ -1,32 +1,34 @@
+"""Double-acting single-rod cylinder: areas, forces, velocities."""
+
 import math
 
-def area_pistone(D):
-    """Area lato fondo del cilindro [m²].
+def piston_area(D):
+    """Cylinder cap-side (full-bore) area [m^2].
 
-    D: diametro dell'alesaggio [m]
+    D: bore diameter [m]
     """
     return math.pi * D**2 / 4
 
-def area_anulare(D,d):
-    """Area lato stelo [m^2].
+def annulus_area(D,d):
+    """Rod-side (annular) area [m^2].
 
-    d: diametro stelo [m]
+    D: bore diameter [m]
+    d: rod diameter [m]
     """
     if d >= D:
-        raise ValueError("Il diametro dello stelo non può essere più grande di quello del pistone")
-    return area_pistone(D)-(math.pi*d**2/4)
+        raise ValueError("The rod diameter must be smaller than the bore diameter")
+    return piston_area(D)-(math.pi*d**2/4)
 
-def forza_uscita(p_fondo, p_stelo, D, d):
-    """Forza in fase di uscita stelo [N]"""
-    return p_fondo*area_pistone(D)-p_stelo*area_anulare(D,d)
+def extension_force(p_cap, p_rod, D, d):
+    """Force during rod extension [N]"""
+    return p_cap*piston_area(D)-p_rod*annulus_area(D,d)
 
-def forza_rientro(p_fondo, p_stelo, D,d):
-    """Forza in fase di rientro stelo [N]"""
+def retraction_force(p_cap, p_rod, D,d):
+    """Force during rod retraction [N]"""
 
-    return p_stelo*area_anulare(D,d)-p_fondo*area_pistone(D)
+    return p_rod*annulus_area(D,d)-p_cap*piston_area(D)
 
-def velocita(Q,A):
-    """Calcolo velocità stelo"""
+def rod_velocity(Q,A):
+    """Compute rod velocity [m/s]"""
 
     return Q/A
-

@@ -1,49 +1,50 @@
 import pytest
 import math
-from hydrosize.cylinder import area_pistone, area_anulare, forza_rientro, forza_uscita, velocita
+from hydrosize.cylinder import piston_area, annulus_area, retraction_force, extension_force, rod_velocity
+from hydrosize.units import lmin_to_m3s, mm_to_m, bar_to_pa
 
-D = 0.115   # alesaggio JS180 [m]
-d = 0.080   # stelo JS180 [m]
+D = mm_to_m(115)  # JS180 bore [m]
+d = mm_to_m(80)   # JS180 rod [m]
 
-p_fondo_usc = 343e5 
-p_stelo_usc = 0
-p=343e5
+p_cap_ext = bar_to_pa(343)
+p_rod_ext = 0
+p=bar_to_pa(343)
 
-p_fondo_rie = 0
-p_stelo_rie = 343e5
+p_cap_ret = 0
+p_rod_ret = bar_to_pa(343)
 
-Q=150 / 60000
+Q=lmin_to_m3s(150)
 
-A1=area_pistone(D)
-A2=area_anulare(D,d)
-
-
-
-def test_area_pistone_js180():
-    assert area_pistone(D) == pytest.approx(1.0387e-2, rel=1e-3)
-
-def test_area_anulare_js180():
-    assert area_anulare(D,d)==pytest.approx(5.3603e-3, rel=1e-3)
-
-def test_forza_rientro_js180():
-    assert forza_rientro(p_fondo_rie, p_stelo_rie, D, d)==pytest.approx(1.8386e5 , rel=1e-3)
-
-def test_forza_uscita_js180():
-    assert forza_uscita(p_fondo_usc, p_stelo_usc, D, d)==pytest.approx(3.5627e5, rel=1e-3)
-
-def test_velocita_uscita_js180():
-    assert velocita(Q,A1)==pytest.approx(0.24069, rel=1e-3)
-
-def test_velocita_rientro_js180():
-    assert velocita(Q,A2)==pytest.approx(0.46639, rel=1e-3)
-
-def test_rapporto_forze_js180():
-    assert forza_uscita(p_fondo_usc, p_stelo_usc, D, d)/forza_rientro(p_fondo_rie, p_stelo_rie, D, d)==pytest.approx(A1/A2, rel=1e-3)
+A1=piston_area(D)
+A2=annulus_area(D,d)
 
 
-def test_pressioni_js180():
-    assert forza_uscita(p,p, D,d)==pytest.approx(p * math.pi * d**2 / 4, rel=1e-3)
 
-def test_stelo_troppo_grande():
+def test_piston_area_js180():
+    assert piston_area(D) == pytest.approx(1.0387e-2, rel=1e-3)
+
+def test_annulus_area_js180():
+    assert annulus_area(D,d)==pytest.approx(5.3603e-3, rel=1e-3)
+
+def test_retraction_force_js180():
+    assert retraction_force(p_cap_ret, p_rod_ret, D, d)==pytest.approx(1.8386e5 , rel=1e-3)
+
+def test_extension_force_js180():
+    assert extension_force(p_cap_ext, p_rod_ext, D, d)==pytest.approx(3.5627e5, rel=1e-3)
+
+def test_extension_velocity_js180():
+    assert rod_velocity(Q,A1)==pytest.approx(0.24069, rel=1e-3)
+
+def test_retraction_velocity_js180():
+    assert rod_velocity(Q,A2)==pytest.approx(0.46639, rel=1e-3)
+
+def test_force_ratio_js180():
+    assert extension_force(p_cap_ext, p_rod_ext, D, d)/retraction_force(p_cap_ret, p_rod_ret, D, d)==pytest.approx(A1/A2, rel=1e-3)
+
+
+def test_equal_pressures_js180():
+    assert extension_force(p,p, D,d)==pytest.approx(p * math.pi * d**2 / 4, rel=1e-3)
+
+def test_rod_too_large():
     with pytest.raises(ValueError):
-        area_anulare(0.08, 0.115)   # stelo più grande dell'alesaggio
+        annulus_area(0.08, 0.115)   # rod larger than bore
