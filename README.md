@@ -3,7 +3,7 @@
 Python tool for sizing and simulating hydraulic actuator circuits, from fixed-displacement pumps to load-sensing systems.
 The results will be validated against a Simcenter Amesim model and laboratory measurements.
 
-> Status: work in progress (phase 1 of 5).
+> Status: work in progress (phase 2 of 5).
 
 ## What works today
 
@@ -11,7 +11,7 @@ The results will be validated against a Simcenter Amesim model and laboratory me
   All calculations run in SI units; conversions are used only for input and output.
 - **Double-acting cylinder** (`src/hydrosize/cylinder.py`): given bore and rod diameters, it computes piston and annulus areas, extension and retraction forces, and rod velocities for a given flow rate.
 - **Input check**: a rod diameter equal to or larger than the bore raises an error.
-- **Positive-displacement pump** (`src/hydrosize/pump.py`): given displacement, angular velocity, difference of pressure and the volumetric and hydro-mechanic efficiency calculate theoretical and actual flow/torque and hydraulics/shaft power.
+- **Positive-displacement pump** (`src/hydrosize/pump.py`): given displacement, angular velocity, pressure differential, and volumetric and hydromechanical efficiencies, it computes theoretical and actual flow and torque, hydraulic power and shaft power. Invalid inputs (negative values, efficiencies outside (0, 1]) raise an error.
 
 ## Reference case
 
@@ -28,7 +28,37 @@ hydrosize/
 ├── pyproject.toml        # package metadata and dependencies
 ├── src/hydrosize/        # the package
 │   ├── units.py
-│   └── cylinder.py
+│   |── cylinder.py
+|   └──pump.py
+
 ├── tests/                # pytest test suite
 └── examples/             # usage examples
 ```
+
+## Installation and tests
+
+Requires Python 3.10 or later. On Windows:
+
+```
+git clone https://github.com/Pirrex11/hydrosize.git
+cd hydrosize
+python -m venv .venv
+.venv\Scripts\activate
+pip install -e ".[dev]"
+pytest
+```
+
+All tests should pass. To see the package in use, run:
+
+```
+python examples/cylinder_example.py
+```
+
+## Roadmap
+
+- [x] Unit conversions and cylinder module, with tests
+- [x] Pump module
+- [ ] Pipes and valves, static sizing
+- [ ] Dynamic simulation: fixed-displacement circuit, then load-sensing
+- [ ] Validation against the Amesim model of my thesis and laboratory data
+- [ ] Streamlit web app
