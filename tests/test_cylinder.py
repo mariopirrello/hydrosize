@@ -50,3 +50,15 @@ def test_equal_pressures_js180():
 def test_rod_too_large(D,d):
     with pytest.raises(ValueError):
         annulus_area(D,d)   # rod larger than bore
+
+
+@pytest.mark.parametrize("D", [-1e-9, -1e-6, -1e-3, -100, 0])
+def test_piston_diameter_non_positive(D):
+    with pytest.raises(ValueError):
+        piston_area(D)
+
+
+@pytest.mark.parametrize("d", [-1e-9, -1e-6, -1e-3, -100, 0])
+def test_rod_diameter_non_positive(d):
+    with pytest.raises(ValueError):
+        annulus_area(D,d)
