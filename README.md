@@ -41,7 +41,7 @@ hydrosize/
 Requires Python 3.10 or later. On Windows:
 
 ```
-git clone https://github.com/Pirrex11/hydrosize.git
+git clone https://github.com/mariopirrello/hydrosize.git
 cd hydrosize
 python -m venv .venv
 .venv\Scripts\activate
