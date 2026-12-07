@@ -1,4 +1,5 @@
 # HydroSize
+![tests](https://github.com/NUOVO-USERNAME/hydrosize/actions/workflows/tests.yml/badge.svg)
 
 Python tool for sizing and simulating hydraulic actuator circuits, from fixed-displacement pumps to load-sensing systems.
 The results will be validated against a Simcenter Amesim model and laboratory measurements.
