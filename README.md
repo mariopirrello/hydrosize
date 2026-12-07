@@ -63,3 +63,7 @@ python examples/cylinder_example.py
 - [ ] Dynamic simulation: fixed-displacement circuit, then load-sensing
 - [ ] Validation against the Amesim model of my thesis and laboratory data
 - [ ] Streamlit web app
+
+## License
+
+MIT, see [LICENSE](LICENSE).
